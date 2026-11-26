@@ -31,6 +31,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { categories, totalProducts, units, type Category } from "@/lib/catalog";
+import { getProductImage } from "@/lib/product-images";
 import { cn } from "@/lib/utils";
 
 const whatsapp = "https://wa.me/553335221919";
@@ -96,7 +97,7 @@ function SearchModal({ open, setOpen }: { open: boolean; setOpen: (open: boolean
           <p className="px-2 pb-3 text-[10px] font-bold uppercase text-muted-foreground tracking-[0.18em]">{results.length} resultados em destaque</p>
           {results.map(({ product, category }) => (
             <button key={`${category.id}-${product}`} onClick={() => setOpen(false)} className="group flex w-full items-center gap-4 border-t border-border px-2 py-4 text-left transition-colors hover:bg-secondary">
-              <img src={category.image} alt="" className="h-16 w-16 object-contain" /><span className="min-w-0 flex-1"><span className="block font-bold text-foreground">{product}</span><span className="text-xs text-muted-foreground">{category.label}</span></span><ArrowRight className="text-cyan transition-transform group-hover:translate-x-1" />
+              <img src={getProductImage(product, category.image)} alt="" className="h-16 w-16 object-contain" /><span className="min-w-0 flex-1"><span className="block font-bold text-foreground">{product}</span><span className="text-xs text-muted-foreground">{category.label}</span></span><ArrowRight className="text-cyan transition-transform group-hover:translate-x-1" />
             </button>
           ))}
         </div>
@@ -111,7 +112,7 @@ function ProductModal({ item, close }: { item: { name: string; category: Categor
     <Dialog open={Boolean(item)} onOpenChange={(value) => !value && close()}>
       <DialogContent className="max-h-[90vh] max-w-4xl overflow-y-auto border-cyan-line bg-surface p-0 sm:rounded-none">
         {item && <div className="grid md:grid-cols-[.85fr_1.15fr]">
-          <div className="flex min-h-80 items-center justify-center bg-product p-8"><img src={item.category.image} alt={item.name} className="max-h-80 w-full object-contain transition-transform duration-700 hover:scale-105" /></div>
+          <div className="flex min-h-80 items-center justify-center bg-product p-8"><img src={getProductImage(item.name, item.category.image)} alt={item.name} className="max-h-80 w-full object-contain transition-transform duration-700 hover:scale-105" /></div>
           <div className="p-7 md:p-10"><DialogHeader><p className="text-[10px] font-bold uppercase text-cyan tracking-[0.2em]">Ficha técnica • {item.category.code}</p><DialogTitle className="mt-3 text-3xl font-black uppercase leading-none md:text-4xl">{item.name}</DialogTitle><DialogDescription className="mt-3 text-base">Solução profissional da linha {item.category.label}.</DialogDescription></DialogHeader>
             <dl className="mt-8 grid grid-cols-2 border-y border-border">
               {[['Aplicação', item.category.description], ['Dosagem', 'Conforme orientação técnica'], ['Volumes', 'Consulte embalagens disponíveis'], ['Composição', 'Formulação técnica Acquazul']].map(([term, value]) => <div key={term} className="border-b border-border p-4 odd:border-r"><dt className="text-[9px] font-bold uppercase text-muted-foreground tracking-[0.15em]">{term}</dt><dd className="mt-2 text-sm font-semibold">{value}</dd></div>)}
@@ -153,7 +154,7 @@ function ProductExplorer() {
             <div ref={track} className="no-scrollbar flex snap-x gap-3 overflow-x-auto pb-4">
               {category.products.map((name, index) => <button key={name} onClick={() => setProduct({ name, category })} className="group flex min-h-[360px] w-[280px] shrink-0 snap-start flex-col border border-border bg-background p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-cyan-line hover:shadow-xl md:w-[310px]">
                 <div className="flex items-center justify-between text-[10px] font-bold text-muted-foreground"><span>{category.code}.{String(index + 1).padStart(2, "0")}</span><span>FICHA TÉCNICA ↗</span></div>
-                <img src={category.image} alt="" loading="lazy" className="my-auto h-44 w-full object-contain transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-1" />
+                <img src={getProductImage(name, category.image)} alt={name} loading="lazy" className="my-auto h-44 w-full object-contain transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-1" />
                 <p className="text-lg font-black uppercase leading-tight">{name}</p><p className="mt-3 text-xs text-muted-foreground">{category.label}</p>
               </button>)}
             </div>
